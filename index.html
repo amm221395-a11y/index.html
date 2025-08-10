@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>𝖍𝖆𝖍𝖆𝖍𝖆 DarkWeb</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: white; /* خلفية بيضاء */
+            color: black;
+            text-align: center;
+            padding-top: 50px;
+            position: relative;
+            font-family: Arial, sans-serif;
+        }
+
+        h1, p {
+            color: black;
+            border: 3px solid red; /* إطار أحمر */
+            padding: 10px;
+            display: inline-block;
+            background-color: white;
+            border-radius: 8px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* الكواكب */
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        /* النجوم */
+        .star {
+            position: absolute;
+            background: black; /* لون النجوم */
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle infinite;
+        }
+
+        /* حركة الكواكب */
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px);
+            }
+            100% {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* وميض النجوم */
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* نص الشرح */
+        .description {
+            margin-top: 20px;
+            font-size: 18px;
+            color: black;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: inline-block;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid black;
+            position: relative;
+            z-index: 10;
+            white-space: nowrap; /* النص أفقي بالكامل */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>موقع المعلومات</h1>
+    <p>by handy</p>
+
+    <!-- نص الشرح (بيانات تجريبية وهمية) -->
+    <div class="description">
+        تم اختراق وسحب معلومات -رائد صبحي-
+رقم الهاتف• +9647768571445
+عنوان البريد الالكتروني• *****
+موقع الضحية• العراق-بغداد-الاعظميه-راغبه خاتون
+مواليد الضحية• 1988 ميلادي
+نوع الهاتف• IPhone
+وقت شراء كرت رقم• 2000-2001
+    </div>
+
+    <script>
+        const colors = ["#ffcc00", "#00ccff", "#ff6666", "#66ff66", "#cc99ff"];
+        const numPlanets = 20; // عدد الكواكب
+        const numStars = 100;  // عدد النجوم
+
+        // إنشاء الكواكب
+        for (let i = 0; i < numPlanets; i++) {
+            let planet = document.createElement("div");
+            let size = Math.random() * 50 + 20;
+            planet.classList.add("planet");
+            planet.style.width = size + "px";
+            planet.style.height = size + "px";
+            planet.style.background = colors[Math.floor(Math.random() * colors.length)];
+            planet.style.left = Math.random() * window.innerWidth + "px";
+            planet.style.animationDuration = (Math.random() * 5 + 5) + "s";
+            planet.style.animationDelay = Math.random() * 5 + "s";
+            document.body.appendChild(planet);
+
+            planet.addEventListener("animationiteration", () => {
+                planet.style.left = Math.random() * window.innerWidth + "px";
+            });
+        }
+
+        // إنشاء النجوم
+        for (let i = 0; i < numStars; i++) {
+            let star = document.createElement("div");
+            let size = Math.random() * 3 + 1; // حجم النجمة
+            star.classList.add("star");
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            star.style.left = Math.random() * window.innerWidth + "px";
+            star.style.top = Math.random() * window.innerHeight + "px";
+            star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+            star.style.animationDelay = Math.random() * 5 + "s";
+            document.body.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>
